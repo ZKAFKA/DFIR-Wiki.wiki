@@ -121,9 +121,28 @@ Get-ScheduledTask -TaskPath "\"
 schtasks.exe /query /v /tn test /fo list
 ```
 
-##### 计划任务隐藏
+##### 位置
 
+> %SystemRoot%\System32\Tasks
 
+##### 注册表项
+
+> HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Schedule
+
+> HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache
+
+at命令创建的计划任务
+
+> Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tree\At1
+
+计划任务安全描述符（SD）
+
+> HKEY_LOCAL_MACHINE\Software\Microsoft\WindowsNT\CurrentVersion\Schedule\TaskCache\Tree\{TaskName}\SD
+
+##### 计划任务隐藏（taskschd.msc、schtasks 、系统API）
+
+- 修改 HKLM\Software\Microsoft\WindowsNT\CurrentVersion\Schedule\TaskCache\Tree 下任务的Index值为0，删除 %SystemRoot%\System32\Tasks 下任务对应的 XML 文件。
+- 删除注册表中的SD项HKLM\Software\Microsoft\WindowsNT\CurrentVersion\Schedule\TaskCache\Tree\{TaskName}\SD，删除 %SystemRoot%\System32\Tasks 下任务对应的 XML 文件。
 
 ## Recent
 
