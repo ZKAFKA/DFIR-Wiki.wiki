@@ -1,7 +1,3 @@
-# DFIR：Digital Forensics and Incident Response
-
-## Windows
-
 ## 现场保存
 
 ```powershell
@@ -101,6 +97,34 @@ LogParser Lizard [[[Download]](https://www.lizard-labs.com/log_parser_lizard.asp
 
 Event Log Explorer [[[Download]](https://event-log-explorer.en.softonic.com/)](https://event-log-explorer.en.softonic.com/)
 
+## 计划任务
+
+列出所有任务
+
+```powershell
+cmd：
+schtasks.exe
+
+powershell：
+Get-ScheduledTask
+```
+
+根据文件夹列出所有任务
+
+```powershell
+Get-ScheduledTask -TaskPath "\"
+```
+
+根据任务名查看任务详细信息
+
+```powershell
+schtasks.exe /query /v /tn test /fo list
+```
+
+##### 计划任务隐藏
+
+
+
 ## Recent
 
 win+r 输入 recent
@@ -157,29 +181,43 @@ LECmd [[[Download]](https://github.com/EricZimmerman/LECmd)](https://github.com/
 
 ##### 示例
 
-- 用户搜索 lnk：用户在资源管理器中搜索的对象会在下目录下生成 lnk 文件，可用来进行分析
+- 用户搜索 lnk：用户在资源管理器中搜索的对象会在以下目录下生成 lnk 文件，可用来进行分析
 
   > C:\Users\\<user>\AppData\Roaming\Microsoft\Windows\Recent\
 
 ## Jump Lists
 
-Jump Lists包含了最近访问应用和文件的记录信息，Windows下会记录两种Jump Lists
+Jump Lists包含了最近访问应用和文件的记录信息。
 
-- AUTOMATICDESTINATIONS-MS
+##### 位置
 
-  > C:\Users\\<user>\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations
-
-- CUSTOMDESTINATIONS-MS
-
-  > C:\Users\\<user>\AppData\Roaming\Microsoft\Windows\Recent\CustomDestinations
+> C:\Users\\<user>\AppData\Roaming\Microsoft\Windows\Recent\
 
 ##### 工具
 
-JLECmd [[Download]](https://github.com/EricZimmerman/JLECmd)
+JLECmd [[[Download]](https://github.com/EricZimmerman/JLECmd)](https://github.com/EricZimmerman/JLECmd)
 
-JumpList Explorer [[Download]](https://ericzimmerman.github.io/#!index.md)
+JumpList Explorer [[[Download]](https://ericzimmerman.github.io/#!index.md)](https://ericzimmerman.github.io/#!index.md)
 
+## Amcache.hve / RecentFileCache.bcf
 
+Windows中的使用这两个文件来跟踪具有不同可执行文件的应用程序兼容性问题，它可用于确定可执行文件首次运行的时间和最后修改时间。
+
+##### 位置
+
+win7、windows server 2008R2等系统保存位置（只包含了程序的创建时间、上次修改时间、上次访问时间和文件名）：
+
+> C:\Windows\AppCompat\Programs\RecentFileCache.bcf
+
+win8、win10、windows server 2012等系统保存位置（还包含了文件大小、版本、sha1、二进制文件类型等等信息，Win7系统安装KB2952664后，也会支持Amcache.hve）：
+
+> C:\Windows\AppCompat\Programs\Amcache.hve
+
+##### 工具
+
+RecentFileCacheParser [[[Download]](https://github.com/EricZimmerman/RecentFileCacheParser)](https://github.com/EricZimmerman/RecentFileCacheParser)
+
+AmcacheParser [[[Download]](https://github.com/EricZimmerman/AmcacheParser)](https://github.com/EricZimmerman/AmcacheParser)
 
 ## 注册表
 
@@ -199,7 +237,7 @@ MRUListEx是注册表中的一个值，按顺序给出了最近常被访问的�
 
 ##### 工具
 
-AppCompatCacheParser [[Download]](https://github.com/EricZimmerman/AppCompatCacheParser/)
+AppCompatCacheParser [[[Download]](https://github.com/EricZimmerman/AppCompatCacheParser/)](https://github.com/EricZimmerman/AppCompatCacheParser/)
 
 #### UserAssist
 
@@ -239,7 +277,76 @@ UserAssistView [[[Download]](https://www.nirsoft.net/utils/userassist_view.html)
 
 > HKLM\SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}
 
-BAM是一个控制后台应用程序活动的Windows服务，该服务存在于windows10 version 1709及以后版本中，记录包含了程序路径和上次执行日期和时间，其中执行日期键值类型为 FILETIME(64bit little Endian)
+BAM是一个控制后台应用程序活动的Windows服务，该服务存在于windows10 version 1709及以后版本中，记录包含了程序路径和上次执行日期和时间，其中执行日期键值类型为 **FILETIME** (64bit little Endian)
+
+##### FILETIME 转化为 DATETIME
+
+- 脚本
+
+```python
+from __future__ import division
+import struct
+import sys
+from binascii import unhexlify
+from datetime import datetime, timedelta
+
+nt_timestamp = struct.unpack("<Q", unhexlify("dc14dd91be7cd501"))[0]
+epoch = datetime(1601, 1, 1, 0, 0, 0)
+nt_datetime = epoch + timedelta(microseconds=nt_timestamp / 10)
+
+print(nt_datetime.strftime("%Y/%m/%d %H:%M:%S"))
+```
+
+- 系统自带的 w32tm.exe
+
+```powershell
+w32tm.exe /ntte 131781889970180000
+
+output: 152525 08:03:17.0180000 - 2018/8/8 16:03:17
+```
+
+- powershell
+
+```powershell
+powershell -c "[datetime]::FromFileTime(0x1d42eee43808fa0)"
+
+output: 2018年8月8日 16:03:17
+```
+
+#### RecentApps
+
+> HKCU\Software\Microsoft\Windows\Current Version\Search\RecentApps
+
+win10之后特有，RecentApps包含了系统上已访问的多个应用程序和文件的引用。除了应用程序和文件名之外，RecentApps还提供了应用程序的路径、启动计数、文件的完整路径以及上次访问文件的时间（FILETIME格式）。
+
+## SRUM (System Resource Usage Monitor)
+
+Win8以上系统特性，用于跟踪应用使用情况，网络利用率以及系统能源状态，这些数据存储在 Extensible Storage Engine (ESE) database 中。在活动系统上该文件会被锁定，无法通过常规复制粘贴来访问，一个推荐的办法是使用SRUM-DUMP工具。
+
+##### 位置
+
+> C:\Windows\System32\sru\SRUDB.dat
+
+##### 工具
+
+SRUM_DUMP [[[Download]](https://github.com/MarkBaggett/srum-dump)](https://github.com/MarkBaggett/srum-dump)
+
+ESEDatabaseView [[[Download]](https://www.nirsoft.net/utils/ese_database_view.html)](https://www.nirsoft.net/utils/ese_database_view.html)
+
+## Windows Timeline
+
+Windows Timeline是Windows10在1803版中引入的一个新特性，用户可以使用 Win + Tab 可以对其进行访问，记录了包含访问过的网站，编辑的文档，查看或创建的图像等，其保存的记录在 ActivitiesCache.db 中。其本质是sqlite3数据库文件，其包含的表有Activity、Activity_PackageId、ActivityOperation、ManualSequence等。Activity表包含字段AppId（包含应用程序的路径）、开始时间、结束时间等。
+
+##### 位置
+
+> C:\Users\<username>\AppData\Local\ConnectedDevicesPlatform\<random_char>\ActivitiesCache.db
+
+## 磁盘恢复
+
+##### 痕迹清除
+
+- 多次覆写文件 `cipher /w:<path>`
+- 格式化某磁盘count次 `format D: /P:<count>`
 
 ## 容器取证
 
