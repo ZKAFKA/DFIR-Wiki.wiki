@@ -9,7 +9,7 @@ net user >c:\user.txtxcopy %systemroot%\system32\winevt\logs\*  C:\eventlog
 reg export <keyname> <filename>
 ```
 
-Process Monitor [[[More]](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon) 
+Process Monitor [[More]](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
 
 Autoruns [[More]](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns)
 
