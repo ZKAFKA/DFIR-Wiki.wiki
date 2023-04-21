@@ -316,7 +316,7 @@ RLA [[Download]](https://github.com/EricZimmerman/RECmd)
 
 ### 注册表备份
 
-Windows可以周期性的备份系统注册表hive，通过一个计划任务RegIdleBackup进行，默认每隔10天运行1次。备份的hive保存在%SystemRoot%\System32\config\RegBack中。该机制存在于Windows Vista到Windows10之前，Win10移除。
+Windows可以周期性的备份系统注册表hive，通过一个计划任务RegIdleBackup进行，默认每隔10天运行1次。备份的hive保存在 `%SystemRoot%\System32\config\RegBack` 中。该机制存在于Windows Vista到Windows10之前，Win10移除。
 
 ## SRUM (System Resource Usage Monitor)
 
