@@ -1,3 +1,7 @@
+# DFIR：Digital Forensics and Incident Response
+
+## Windows
+
 ## 现场保存
 
 ```powershell
@@ -238,6 +242,30 @@ RecentFileCacheParser [[[Download]](https://github.com/EricZimmerman/RecentFileC
 
 AmcacheParser [[[Download]](https://github.com/EricZimmerman/AmcacheParser)](https://github.com/EricZimmerman/AmcacheParser)
 
+## Application Shimming
+
+攻击者可通过application shims来触发恶意程序内容以实现持久化或权限提升。执行程序时，会参考垫片缓存以确定程序是否需要使用垫片数据库 (.sdb)。shim 数据库会根据需要使用hook来重定向代码，IAT将被重定向到Shim，实现功能替换。
+
+##### 位置
+
+由默认 Windows 安装程序 (sdbinst.exe) 安装的Shims列表：
+
+> C:\Windows\AppPatch\sysmain.sdb
+>
+> HKLM\software\microsoft\windows nt\currentversion\appcompatflags\installedsdb
+
+自定义的数据库：
+
+> C:\Windows\AppPatch\custom
+>
+> C:\Windows\AppPatch\AppPatch64\Custom
+>
+> HKLM\software\microsoft\windows nt\currentversion\appcompatflags\custom
+
+##### 工具
+
+SDB Explorer [[[Download]](https://ericzimmerman.github.io/#!index.md)](https://ericzimmerman.github.io/#!index.md)
+
 ## 注册表
 
 #### WordWheelQuery
@@ -338,6 +366,24 @@ output: 2018年8月8日 16:03:17
 
 win10之后特有，RecentApps包含了系统上已访问的多个应用程序和文件的引用。除了应用程序和文件名之外，RecentApps还提供了应用程序的路径、启动计数、文件的完整路径以及上次访问文件的时间（FILETIME格式）。
 
+#### 注册表事件日志
+
+在注册表发生修改将数据写入到主文件之前，Hive写入器会先将这些数据存储在事务日志文件中，如果写入事务日志时发生错误（比如系统崩溃），则主文件不会受影响。如果写入主文件时发生错误，可以通过事务日志包含的数据恢复主文件。
+
+事务日志文件以`.LOG`为后缀，多个日志后缀会显示`LOG1`、`LOG2`。如果要查看这些日志文件，需要打开文件夹选项，取消勾选“隐藏受保护的操作系统文件”
+
+除了事务日志文件外，还有事务型注册表子系统使用的日志。应用程序可以利用事务型注册表精确地执行组合的注册表操作。这是应用安装程序最常用的方法，因为它简化了失败操作回滚（rollback）。
+
+事务型注册表日志使用CLFS（通用日志文件系统，Common Log File System）格式。日志保存在`<hive><GUID>.TxR.<number>.regtrans-ms`格式的文件中。对于用户hive文件，这些文件保存在与hive文件相同的文件夹中，并在用户注销时被清除。但对于系统来说，则保存在 `%SystemRoot%/System32/config/TxR` 中，并且不会自动清除。所以通常可以从系统事务型日志中恢复历史数据。
+
+##### 工具
+
+RLA [[[Download]](https://github.com/EricZimmerman/RECmd)](https://github.com/EricZimmerman/RECmd)
+
+#### 注册表备份
+
+Windows可以周期性的备份系统注册表hive，通过一个计划任务RegIdleBackup进行，默认每隔10天运行1次。备份的hive保存在%SystemRoot%\System32\config\RegBack中。该机制存在于Windows Vista到Windows10之前，Win10移除。
+
 ## SRUM (System Resource Usage Monitor)
 
 Win8以上系统特性，用于跟踪应用使用情况，网络利用率以及系统能源状态，这些数据存储在 Extensible Storage Engine (ESE) database 中。在活动系统上该文件会被锁定，无法通过常规复制粘贴来访问，一个推荐的办法是使用SRUM-DUMP工具。
@@ -352,35 +398,113 @@ SRUM_DUMP [[[Download]](https://github.com/MarkBaggett/srum-dump)](https://githu
 
 ESEDatabaseView [[[Download]](https://www.nirsoft.net/utils/ese_database_view.html)](https://www.nirsoft.net/utils/ese_database_view.html)
 
+SrumEcmd [[[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SrumECmd.zip)](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SrumECmd.zip)
+
+## ShellBags
+
+ShellBags是一组用来记录文件夹（包括挂载网络驱动器文件夹和挂载设备的文件夹）的名称、大小、图标、视图、位置的注册表项，或称为BagMRU。每次对文件夹的操作，ShellBags的信息都会更新，而且包含时间戳信息,即使删除文件夹后，文件夹的信息仍然会保留。
+
+当用户通过Windows资源管理器浏览文件系统的时，首次打开个文件夹时，系统会创建ShellBags条目。每个文件夹都有一个编号，编号从0开始记录。当打开子路径，会在相应的ShellBags条目右侧添加一个条目，并分配一个编号，编号每次递增1。当用户对文件夹进行操作，ShellBag条目会立即更新。这意味着相应的注册表项最后修改时间可能也是最后操作文件夹的时间。
+
+BagMRU键值：记录文件夹的路径和文件夹的长短名称。可以根据该结构还原文件系统的目录结构。
+
+Bags键值：用于存储与文件夹相关的视图配置信息，比如位置、大小、排序方式等。
+
+##### 位置
+
+NTUSER.dat
+
+> %userprofile%
+
+USRCLASS.dat
+
+> %userprofile%\AppData\Local\Microsoft\Windows
+
+注册表
+
+最近通过资源管理器访问的文件夹的信息（USRCLASS.DAT）：
+
+> HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\BagMRU
+>
+> HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags
+
+从桌面访问的文件夹信息（NTUSER.DAT）：
+
+> HKCU\Software\Microsoft\Windows\Shell\BagMRU
+>
+> HKCU\Software\Microsoft\Windows\Shell\Bags
+
+由于系统版本不同可能存在的附加注册表项目：
+
+>NTUSER.DAT：
+>
+>HKCU\Software\Microsoft\Windows\ShellNoRoam\BagMRU
+>
+>HKCU\Software\Microsoft\Windows\ShellNoRoam\Bags
+
+> USRCLASS.DAT：
+>
+> HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\ShellNoRoam\BagMRU
+>
+> HKCU\Software\Classes\Local Settings\Software\Microsoft\Windows\ShellNoRoam\Bags
+>
+> HKCU\Software\Classes\Wow6432Node\Local Settings\Software\Microsoft\Windows\Shell\BagMRU
+>
+> HKCU\Software\Classes\Wow6432Node\Local Settings\Software\Microsoft\Windows\Shell\Bags
+
+##### 工具
+
+ShellBagsExplorer [[[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/ShellBagsExplorer.zip)](https://f001.backblazeb2.com/file/EricZimmermanTools/ShellBagsExplorer.zip)
+
+## User Access Logging
+
+UAL 是从 Server 2012 开始的 Microsoft Windows Server 版本中默认包含的一项功能，以 IP 地址和用户名的形式记录已安装产品的唯一客户端访问请求和本地服务器上的角色。
+
+- Current.mdb（UAL 数据库——当年；活动副本）
+- \<GUID>.mdb（UAL 数据库——当年/上一年/两年前）
+- Systemidentity.mdb（包含有关服务器的信息的数据库，包括 RoleGuid 值到角色名称的映射）
+
+##### 位置
+
+> C:\Windows\System32\LogFiles\Sum
+
+##### 工具
+
+SumECmd [[[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SumECmd.zip)](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SumECmd.zip)
+
 ## Windows Timeline
 
 Windows Timeline是Windows10在1803版中引入的一个新特性，用户可以使用 Win + Tab 可以对其进行访问，记录了包含访问过的网站，编辑的文档，查看或创建的图像等，其保存的记录在 ActivitiesCache.db 中。其本质是sqlite3数据库文件，其包含的表有Activity、Activity_PackageId、ActivityOperation、ManualSequence等。Activity表包含字段AppId（包含应用程序的路径）、开始时间、结束时间等。
 
 ##### 位置
 
-> C:\Users\<username>\AppData\Local\ConnectedDevicesPlatform\<random_char>\ActivitiesCache.db
+> C:\Users\\<username>\AppData\Local\ConnectedDevicesPlatform\\<random_char>\ActivitiesCache.db
+
+##### 工具
+
+WxTCmd [[[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/WxTCmd.zip)](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/WxTCmd.zip)
+
+## 内存取证
+
+对导出的内存镜像进行分析，获取内存的详细情况以及系统的运行状态，包括用户账号密码、进程列表、服务、网络连接、命令行操作、注册表单元、文件等信息。
+
+##### 工具
+
+Volatility [[[Download]](https://github.com/volatilityfoundation/volatility3)](https://github.com/volatilityfoundation/volatility3)
 
 ## 磁盘恢复
+
+[[原理简介](https://github.com/ZKAFKA/DFIR-Wiki/wiki/DFIR%EF%BC%9ADigital-Forensics-and-Incident-Response/_edit)]()
+
+##### 工具
+
+DiskGenius
+
+X-Ways Forensics
+
+MFTExplorer [[[Download]](https://ericzimmerman.github.io/#!index.md)](https://ericzimmerman.github.io/#!index.md)
 
 ##### 痕迹清除
 
 - 多次覆写文件 `cipher /w:<path>`
 - 格式化某磁盘count次 `format D: /P:<count>`
-
-## 容器取证
-
-https://www.4hou.com/posts/PWBn
-
-## 内存取证
-
-#### 工具
-
-Volatility
-
-
-
----
-
-## Linux
-
-## CAINE
