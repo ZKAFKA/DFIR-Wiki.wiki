@@ -94,7 +94,7 @@ win+r 输入 recent。
 
 ##### 位置 
 
-> %SystemRoot%\Prefetch（Win 7 - 128个条目，Win 8/10 - 1024个条目）
+> %SystemRoot%\Prefetch
 
 ##### 工具
 
