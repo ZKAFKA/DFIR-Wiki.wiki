@@ -79,14 +79,14 @@ at命令创建的计划任务
 
 ##### 计划任务隐藏（taskschd.msc、schtasks 、系统API）
 
-- 修改 HKLM\Software\Microsoft\WindowsNT\CurrentVersion\Schedule\TaskCache\Tree 下任务的Index值为0，删除 %SystemRoot%\System32\Tasks 下任务对应的 XML 文件。
-- 删除注册表中的SD项HKLM\Software\Microsoft\WindowsNT\CurrentVersion\Schedule\TaskCache\Tree\{TaskName}\SD，删除 %SystemRoot%\System32\Tasks 下任务对应的 XML 文件。
+- 修改 `HKLM\Software\Microsoft\WindowsNT\CurrentVersion\Schedule\TaskCache\Tree` 下任务的Index值为0，删除 `%SystemRoot%\System32\Tasks` 下任务对应的 XML 文件。
+- 删除注册表中的SD项 `HKLM\Software\Microsoft\WindowsNT\CurrentVersion\Schedule\TaskCache\Tree\{TaskName}\SD` ，删除 `%SystemRoot%\System32\Tasks` 下任务对应的 XML 文件。
 
 ## Recent
 
-win+r 输入 recent
+win+r 输入 recent。
 
-最近文件列表
+显示最近访问的文件列表。
 
 ## Prefetch
 
@@ -424,7 +424,7 @@ WxTCmd [[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/Wx
 
 ##### 工具
 
-Volatility [[[Download]](https://github.com/volatilityfoundation/volatility3)](https://github.com/volatilityfoundation/volatility3)
+Volatility [[Download]](https://github.com/volatilityfoundation/volatility3)
 
 ## 磁盘恢复
 
