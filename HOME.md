@@ -108,11 +108,11 @@ PECmd [[Download]](https://github.com/EricZimmerman/PECmd)
 
 > C:\ProgramData\Microsoft\Windows\WER\ReportArchive
 
-> C:\Users\XXX\AppData\Local\Microsoft\Windows\WER\ReportArchive
+> C:\Users\\{user}\AppData\Local\Microsoft\Windows\WER\ReportArchive
 
 > C:\ProgramData\Microsoft\Windows\WER\ReportQueue
 
-> C:\Users\XXX\AppData\Local\Microsoft\Windows\WER\ReportQueue
+> C:\Users\\{user}\AppData\Local\Microsoft\Windows\WER\ReportQueue
 
 ## Remote Desktop Protocol Cache
 
@@ -120,7 +120,7 @@ RDP连接缓存，保存连接界面的bitmap，仅保存在客户端上，不�
 
 ##### 位置
 
-> C:\Users\\<user>\AppData\Local\Microsoft\Terminal Server Client\Cache
+> C:\Users\\{user}\AppData\Local\Microsoft\Terminal Server Client\Cache
 
 ##### 工具
 
@@ -140,7 +140,7 @@ LECmd [[Download]](https://github.com/EricZimmerman/LECmd)
 
 - 用户搜索 lnk：用户在资源管理器中搜索的对象会在以下目录下生成 lnk 文件，可用来进行分析
 
-  > C:\Users\\<user>\AppData\Roaming\Microsoft\Windows\Recent\
+  > C:\Users\\{user}\AppData\Roaming\Microsoft\Windows\Recent\
 
 ## Jump Lists
 
@@ -148,7 +148,7 @@ Jump Lists包含了最近访问应用和文件的记录信息。
 
 ##### 位置
 
-> C:\Users\\<user>\AppData\Roaming\Microsoft\Windows\Recent\
+> C:\Users\\{user}\AppData\Roaming\Microsoft\Windows\Recent\
 
 ##### 工具
 
@@ -224,7 +224,7 @@ AppCompatCacheParser [[Download]](https://github.com/EricZimmerman/AppCompatCach
 
 > HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist
 
-> HKEY_USERS\\<sid>\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist
+> HKEY_USERS\\{sid}\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist
 
 跟踪在资源管理器中打开的可执行文件和完整路径，保存了windows执行的程序的运行次数和上次执行日期和时间。命令行执行的程序不会保存在注册表中。
 
@@ -236,7 +236,7 @@ UserAssistView [[Download]](https://www.nirsoft.net/utils/userassist_view.html)
 
 > HKEY_CURRENT_USER\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache
 
-> HKEY_USERS\\<sid>\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache
+> HKEY_USERS\\{sid}\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache
 
 每次开始使用新的应用程序时，Windows都会自动从exe文件的版本资源中提取应用程序名，并将其存储在名为MuiCache的注册表项中，供以后版本更新使用。
 
@@ -244,7 +244,7 @@ UserAssistView [[Download]](https://www.nirsoft.net/utils/userassist_view.html)
 
 > HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 
-> HKEY_USERS\\<sid>\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
+> HKEY_USERS\\{sid}\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 
 保存Win+R启动程序的历史记录。
 
@@ -256,7 +256,7 @@ UserAssistView [[Download]](https://www.nirsoft.net/utils/userassist_view.html)
 
 ### Background Activity Moderator (BAM)
 
-> HKLM\SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}
+> HKLM\SYSTEM\CurrentControlSet\Services\bam\UserSettings\\{sid}
 
 BAM是一个控制后台应用程序活动的Windows服务，该服务存在于windows10 version 1709及以后版本中，记录包含了程序路径和上次执行日期和时间，其中执行日期键值类型为 FILETIME (64bit little Endian)
 
@@ -410,7 +410,7 @@ Windows Timeline是Windows10在1803版中引入的一个新特性，用户可以
 
 ##### 位置
 
-> C:\Users\\<username>\AppData\Local\ConnectedDevicesPlatform\\<random_char>\ActivitiesCache.db
+> C:\Users\\{user}\AppData\Local\ConnectedDevicesPlatform\\<random_char>\ActivitiesCache.db
 
 ##### 工具
 
