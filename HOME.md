@@ -14,11 +14,11 @@ reg export <keyname> <filename>
 
 Process Monitor [[[More]](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon) 
 
-Autoruns [[[More]](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns)](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns)
+Autoruns [[More]](https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns)
 
-Tcpview [[[More]](https://learn.microsoft.com/zh-cn/sysinternals/downloads/tcpview)](https://learn.microsoft.com/zh-cn/sysinternals/downloads/tcpview)
+Tcpview [[More]](https://learn.microsoft.com/zh-cn/sysinternals/downloads/tcpview)
 
-DumpIt [[[More]](https://dumpit.soft32.com/free-download/?nc&dm=2)](https://dumpit.soft32.com/free-download/?nc&dm=2)
+DumpIt [[More]](https://dumpit.soft32.com/free-download/?nc&dm=2)
 
 ## Windows事件日志
 
@@ -59,7 +59,7 @@ Windows事件查看器：win+R > eventvwr.msc
 
 ##### 参考链接
 
-[[安全审核 | Microsoft Learn](https://learn.microsoft.com/zh-cn/windows/security/threat-protection/auditing/advanced-security-auditing-faq)](https://learn.microsoft.com/zh-cn/windows/security/threat-protection/auditing/advanced-security-auditing-faq)
+[安全审核 | Microsoft Learn](https://learn.microsoft.com/zh-cn/windows/security/threat-protection/auditing/advanced-security-auditing-faq)
 
 ##### 特殊检索
 
@@ -95,11 +95,11 @@ Windows事件查看器：win+R > eventvwr.msc
 
 ##### 工具
 
-Log Parser [[[Download]](https://www.microsoft.com/en-us/download/details.aspx?id=24659)](https://www.microsoft.com/en-us/download/details.aspx?id=24659)
+Log Parser [[Download]](https://www.microsoft.com/en-us/download/details.aspx?id=24659)
 
-LogParser Lizard [[[Download]](https://www.lizard-labs.com/log_parser_lizard.aspx)](https://www.lizard-labs.com/log_parser_lizard.aspx)
+LogParser Lizard [[Download]](https://www.lizard-labs.com/log_parser_lizard.aspx)
 
-Event Log Explorer [[[Download]](https://event-log-explorer.en.softonic.com/)](https://event-log-explorer.en.softonic.com/)
+Event Log Explorer [[Download]](https://event-log-explorer.en.softonic.com/)
 
 ## 计划任务
 
@@ -164,7 +164,7 @@ win+r 输入 recent
 
 ##### 工具
 
-PECmd [[[Download]](https://github.com/EricZimmerman/PECmd)](https://github.com/EricZimmerman/PECmd)
+PECmd [[Download]](https://github.com/EricZimmerman/PECmd)
 
 ## Windows Error Reporting
 
@@ -190,9 +190,9 @@ RDP连接缓存，保存连接界面的bitmap，仅保存在客户端上，不�
 
 ##### 工具
 
-BMC-Tools [[[Download]](https://github.com/ANSSI-FR/bmc-tools)](https://github.com/ANSSI-FR/bmc-tools) 
+BMC-Tools [[Download]](https://github.com/ANSSI-FR/bmc-tools)
 
-RDP Cache Stitcher：可将bitmap文件进行拼图操作 [[[Download]](https://github.com/BSI-Bund/RdpCacheStitcher)](https://github.com/BSI-Bund/RdpCacheStitcher)
+RDP Cache Stitcher：可将bitmap文件进行拼图操作 [[Download]](https://github.com/BSI-Bund/RdpCacheStitcher)
 
 ## LNK
 
@@ -200,7 +200,7 @@ LNK快捷方式文件是其中一种Shell Item，当用户通过支持该功能�
 
 ##### 工具
 
-LECmd [[[Download]](https://github.com/EricZimmerman/LECmd)](https://github.com/EricZimmerman/LECmd)
+LECmd [[Download]](https://github.com/EricZimmerman/LECmd)
 
 ##### 示例
 
@@ -218,9 +218,9 @@ Jump Lists包含了最近访问应用和文件的记录信息。
 
 ##### 工具
 
-JLECmd [[[Download]](https://github.com/EricZimmerman/JLECmd)](https://github.com/EricZimmerman/JLECmd)
+JLECmd [[Download]](https://github.com/EricZimmerman/JLECmd)
 
-JumpList Explorer [[[Download]](https://ericzimmerman.github.io/#!index.md)](https://ericzimmerman.github.io/#!index.md)
+JumpList Explorer [[Download]](https://ericzimmerman.github.io/#!index.md)
 
 ## Amcache.hve / RecentFileCache.bcf
 
@@ -238,9 +238,9 @@ win8、win10、windows server 2012等系统保存位置（还包含了文件大�
 
 ##### 工具
 
-RecentFileCacheParser [[[Download]](https://github.com/EricZimmerman/RecentFileCacheParser)](https://github.com/EricZimmerman/RecentFileCacheParser)
+RecentFileCacheParser [[Download]](https://github.com/EricZimmerman/RecentFileCacheParser)
 
-AmcacheParser [[[Download]](https://github.com/EricZimmerman/AmcacheParser)](https://github.com/EricZimmerman/AmcacheParser)
+AmcacheParser [[Download]](https://github.com/EricZimmerman/AmcacheParser)
 
 ## Application Shimming
 
@@ -264,7 +264,7 @@ AmcacheParser [[[Download]](https://github.com/EricZimmerman/AmcacheParser)](htt
 
 ##### 工具
 
-SDB Explorer [[[Download]](https://ericzimmerman.github.io/#!index.md)](https://ericzimmerman.github.io/#!index.md)
+SDB Explorer [[Download]](https://ericzimmerman.github.io/#!index.md)
 
 ## 注册表
 
@@ -284,7 +284,7 @@ MRUListEx是注册表中的一个值，按顺序给出了最近常被访问的�
 
 ##### 工具
 
-AppCompatCacheParser [[[Download]](https://github.com/EricZimmerman/AppCompatCacheParser/)](https://github.com/EricZimmerman/AppCompatCacheParser/)
+AppCompatCacheParser [[Download]](https://github.com/EricZimmerman/AppCompatCacheParser/)
 
 #### UserAssist
 
@@ -296,7 +296,7 @@ AppCompatCacheParser [[[Download]](https://github.com/EricZimmerman/AppCompatCac
 
 ##### 工具
 
-UserAssistView [[[Download]](https://www.nirsoft.net/utils/userassist_view.html)](https://www.nirsoft.net/utils/userassist_view.html)
+UserAssistView [[Download]](https://www.nirsoft.net/utils/userassist_view.html)
 
 #### MUICache
 
@@ -378,7 +378,7 @@ win10之后特有，RecentApps包含了系统上已访问的多个应用程序�
 
 ##### 工具
 
-RLA [[[Download]](https://github.com/EricZimmerman/RECmd)](https://github.com/EricZimmerman/RECmd)
+RLA [[Download]](https://github.com/EricZimmerman/RECmd)
 
 #### 注册表备份
 
@@ -394,11 +394,11 @@ Win8以上系统特性，用于跟踪应用使用情况，网络利用率以及�
 
 ##### 工具
 
-SRUM_DUMP [[[Download]](https://github.com/MarkBaggett/srum-dump)](https://github.com/MarkBaggett/srum-dump)
+SRUM_DUMP [[Download]](https://github.com/MarkBaggett/srum-dump)
 
-ESEDatabaseView [[[Download]](https://www.nirsoft.net/utils/ese_database_view.html)](https://www.nirsoft.net/utils/ese_database_view.html)
+ESEDatabaseView [[Download]](https://www.nirsoft.net/utils/ese_database_view.html)
 
-SrumEcmd [[[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SrumECmd.zip)](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SrumECmd.zip)
+SrumEcmd [[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SrumECmd.zip)
 
 ## ShellBags
 
@@ -454,7 +454,7 @@ USRCLASS.dat
 
 ##### 工具
 
-ShellBagsExplorer [[[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/ShellBagsExplorer.zip)](https://f001.backblazeb2.com/file/EricZimmermanTools/ShellBagsExplorer.zip)
+ShellBagsExplorer [[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/ShellBagsExplorer.zip)
 
 ## User Access Logging
 
@@ -470,7 +470,7 @@ UAL 是从 Server 2012 开始的 Microsoft Windows Server 版本中默认包含�
 
 ##### 工具
 
-SumECmd [[[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SumECmd.zip)](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SumECmd.zip)
+SumECmd [[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/SumECmd.zip)
 
 ## Windows Timeline
 
@@ -482,7 +482,7 @@ Windows Timeline是Windows10在1803版中引入的一个新特性，用户可以
 
 ##### 工具
 
-WxTCmd [[[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/WxTCmd.zip)](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/WxTCmd.zip)
+WxTCmd [[Download]](https://f001.backblazeb2.com/file/EricZimmermanTools/net6/WxTCmd.zip)
 
 ## 内存取证
 
@@ -494,7 +494,7 @@ Volatility [[[Download]](https://github.com/volatilityfoundation/volatility3)](h
 
 ## 磁盘恢复
 
-[[原理简介](https://github.com/ZKAFKA/DFIR-Wiki/wiki/DFIR%EF%BC%9ADigital-Forensics-and-Incident-Response/_edit)]()
+[原理简介](https://github.com/ZKAFKA/DFIR-Wiki/wiki/Disk-Recovery)
 
 ##### 工具
 
@@ -502,7 +502,7 @@ DiskGenius
 
 X-Ways Forensics
 
-MFTExplorer [[[Download]](https://ericzimmerman.github.io/#!index.md)](https://ericzimmerman.github.io/#!index.md)
+MFTExplorer [[Download]](https://ericzimmerman.github.io/#!index.md)
 
 ##### 痕迹清除
 
