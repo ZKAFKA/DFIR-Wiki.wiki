@@ -202,7 +202,7 @@ SDB Explorer [[Download]](https://ericzimmerman.github.io/#!index.md)
 
 ## 注册表
 
-#### WordWheelQuery
+### WordWheelQuery
 
 > \HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\WordWheelQuery
 
@@ -210,7 +210,7 @@ SDB Explorer [[Download]](https://ericzimmerman.github.io/#!index.md)
 
 MRUListEx是注册表中的一个值，按顺序给出了最近常被访问的元素，本质上是资源管理器中的搜索顺序。
 
-#### ShimCache（AppCompatCache）
+### ShimCache（AppCompatCache）
 
 > HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatCache
 
@@ -220,7 +220,7 @@ MRUListEx是注册表中的一个值，按顺序给出了最近常被访问的�
 
 AppCompatCacheParser [[Download]](https://github.com/EricZimmerman/AppCompatCacheParser/)
 
-#### UserAssist
+### UserAssist
 
 > HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist
 
@@ -232,7 +232,7 @@ AppCompatCacheParser [[Download]](https://github.com/EricZimmerman/AppCompatCach
 
 UserAssistView [[Download]](https://www.nirsoft.net/utils/userassist_view.html)
 
-#### MUICache
+### MUICache
 
 > HKEY_CURRENT_USER\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\MuiCache
 
@@ -240,7 +240,7 @@ UserAssistView [[Download]](https://www.nirsoft.net/utils/userassist_view.html)
 
 每次开始使用新的应用程序时，Windows都会自动从exe文件的版本资源中提取应用程序名，并将其存储在名为MuiCache的注册表项中，供以后版本更新使用。
 
-#### RunMRU
+### RunMRU
 
 > HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 
@@ -248,13 +248,13 @@ UserAssistView [[Download]](https://www.nirsoft.net/utils/userassist_view.html)
 
 保存Win+R启动程序的历史记录。
 
-#### AppCompatFlags Registry Keys
+### AppCompatFlags Registry Keys
 
 > HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers
 
 保存所有以兼容模式启动的程序，包括以管理员身份运行的程序。
 
-#### Background Activity Moderator (BAM)
+### Background Activity Moderator (BAM)
 
 > HKLM\SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}
 
@@ -294,13 +294,13 @@ powershell -c "[datetime]::FromFileTime(0x1d42eee43808fa0)"
 output: 2018年8月8日 16:03:17
 ```
 
-#### RecentApps
+### RecentApps
 
 > HKCU\Software\Microsoft\Windows\Current Version\Search\RecentApps
 
 win10之后特有，RecentApps包含了系统上已访问的多个应用程序和文件的引用。除了应用程序和文件名之外，RecentApps还提供了应用程序的路径、启动计数、文件的完整路径以及上次访问文件的时间（FILETIME格式）。
 
-#### 注册表事件日志
+### 注册表事件日志
 
 在注册表发生修改将数据写入到主文件之前，Hive写入器会先将这些数据存储在事务日志文件中，如果写入事务日志时发生错误（比如系统崩溃），则主文件不会受影响。如果写入主文件时发生错误，可以通过事务日志包含的数据恢复主文件。
 
@@ -314,7 +314,7 @@ win10之后特有，RecentApps包含了系统上已访问的多个应用程序�
 
 RLA [[Download]](https://github.com/EricZimmerman/RECmd)
 
-#### 注册表备份
+### 注册表备份
 
 Windows可以周期性的备份系统注册表hive，通过一个计划任务RegIdleBackup进行，默认每隔10天运行1次。备份的hive保存在%SystemRoot%\System32\config\RegBack中。该机制存在于Windows Vista到Windows10之前，Win10移除。
 
