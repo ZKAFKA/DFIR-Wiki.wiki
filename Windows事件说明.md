@@ -1,4 +1,4 @@
-### Windows Logon Type
+## Windows Logon Type
 
 - Logon Type 2 Interactive
   交互登录。最常见的登录方式。
@@ -19,7 +19,7 @@
 - Logon Type 11 – CachedInteractive
   为方便笔记本用户，计算机会缓存前十次成功登录的登录。
 
-### 常见事件ID
+## 常见事件ID
 
 - 4624，表示成功登陆的用户。
 - 4625，表示登陆失败的用户。
@@ -27,7 +27,7 @@
 - 4720、4722、4723、4724、4725、4726、4738、4740，表示当用户帐号发生创建，删除，改变密码时的事件记录。
 - 4727、4737、4739、4762，表示当用户组发生添加、删除时或组内添加成员。
 
-### 特殊检索
+## 特殊检索
 
 - ##### Audit Process Creation (592/4688)
 
@@ -59,6 +59,6 @@
 
   `wevtutil qe /f:text Microsoft-Windows-Application-Experience/Program-Telemetry`
 
-### 参考链接/更多日志说明
+## 参考链接/更多日志说明
 
 [安全审核 | Microsoft Learn](https://learn.microsoft.com/zh-cn/windows/security/threat-protection/auditing/advanced-security-auditing-faq)
