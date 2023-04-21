@@ -1,7 +1,4 @@
 # DFIR：Digital Forensics and Incident Response
-
-## Windows
-
 ## 现场保存
 
 ```powershell
