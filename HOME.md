@@ -21,7 +21,7 @@ DumpIt [[More]](https://dumpit.soft32.com/free-download/?nc&dm=2)
 
 Windows事件查看器：win+R > eventvwr.msc
 
-[Windows事件说明](https://github.com/ZKAFKA/DFIR-Wiki/wiki/Windows%E4%BA%8B%E4%BB%B6%E8%AF%B4%E6%98%8E)
+[Windows事件说明](https://github.com/ZKAFKA/DFIR-Wiki/wiki/Windows-EventLog-Description)
 
 ##### 位置
 
