@@ -258,7 +258,7 @@ UserAssistView [[Download]](https://www.nirsoft.net/utils/userassist_view.html)
 
 > HKLM\SYSTEM\CurrentControlSet\Services\bam\UserSettings\{SID}
 
-BAM是一个控制后台应用程序活动的Windows服务，该服务存在于windows10 version 1709及以后版本中，记录包含了程序路径和上次执行日期和时间，其中执行日期键值类型为 **FILETIME** (64bit little Endian)
+BAM是一个控制后台应用程序活动的Windows服务，该服务存在于windows10 version 1709及以后版本中，记录包含了程序路径和上次执行日期和时间，其中执行日期键值类型为 FILETIME (64bit little Endian)
 
 ##### FILETIME 转化为 DATETIME
 
@@ -353,8 +353,6 @@ NTUSER.dat
 USRCLASS.dat
 
 > %userprofile%\AppData\Local\Microsoft\Windows
-
-注册表
 
 最近通过资源管理器访问的文件夹的信息（USRCLASS.DAT）：
 
