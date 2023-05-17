@@ -202,6 +202,12 @@ SDB Explorer [[Download]](https://ericzimmerman.github.io/#!index.md)
 
 ## 注册表
 
+### Run
+> HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+> HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
+
+开机自启动项
+
 ### WordWheelQuery
 
 > \HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\WordWheelQuery
